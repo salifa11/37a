@@ -1,0 +1,19 @@
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module.js';
+import { ValidationPipe } from '@nestjs/common';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true, //strip unwanted properties
+      transform: true, // DTO transfromation
+      transformOptions: {
+        enableImplicitConversion: true, //type converstion
+      },
+    }),
+  )
+  await app.listen(process.env.PORT ?? 8080);
+}
+await bootstrap();
