@@ -1,13 +1,15 @@
 import {
-     IsEmail, 
-     IsNotEmpty, 
-     IsString,
-     MinLength,
-     MaxLength
-    } from 'class-validator';
+    IsEmail,
+    IsNotEmpty,
+    IsString,
+    MinLength,
+    MaxLength,
+    IsOptional
+} from 'class-validator';
+
 export class CreateUserDto {
     @IsNotEmpty()
-    @IsString({ message: "Name chaincha"})
+    @IsString({ message: "Name string ma hala" })
     name: string;
 
     @IsNotEmpty()
@@ -19,4 +21,8 @@ export class CreateUserDto {
     @MinLength(8)
     @MaxLength(20)
     password: string;
+
+    @IsOptional()
+    @IsString()
+    role?: string;
 }

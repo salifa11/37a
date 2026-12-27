@@ -1,9 +1,13 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { configureApp } from './app.setup.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  configureApp(app);
+  await app.listen(app.get(ConfigService).get<number>('PORT', 8080));
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -14,6 +18,7 @@ async function bootstrap() {
       },
     }),
   )
-  await app.listen(process.env.PORT ?? 8080);
+  app.setGlobalPrefix('api/v1');
+
 }
 await bootstrap();
